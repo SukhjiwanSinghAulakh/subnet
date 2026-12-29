@@ -25,32 +25,32 @@ Reusable Terraform module to create multiple Subnets inside existing Azure VNets
 ## Example input
 
 ```hcl
-subnets = {{
-  frontend = {{
+subnets = {
+  frontend = {
     name                 = "snet-frontend"
     resource_group_name  = "rg-dev"
     virtual_network_name = "vnet-dev"
     address_prefixes     = ["10.0.1.0/24"]
-  }}
+  }
 
-  backend = {{
+  backend = {
     name                 = "snet-backend"
     resource_group_name  = "rg-dev"
     virtual_network_name = "vnet-dev"
     address_prefixes     = ["10.0.2.0/24"]
-  }}
-}}
+  }
+  }
 ```
 
 ## Root module call
 
 ```hcl
-module "subnet" {{
+module "subnet" {
   source  = "../../modules/subnet" (or) source     = "git::https://github.com/SukhjiwanSinghAulakh/subnet.git"
   subnets = var.subnets
 
   depends_on = [module.vnet]
-}}
+}
 ```
 
 ## Input explanation
