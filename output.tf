@@ -1,5 +1,5 @@
 output "subnet_ids" {
-  description = "Subnet IDs"
+  description = "IDs of created Subnets"
 
   value = {
     for key, subnet in azurerm_subnet.subnet :
@@ -8,15 +8,10 @@ output "subnet_ids" {
 }
 
 output "subnet_names" {
+  description = "Names of created Subnets"
+
   value = {
     for key, subnet in azurerm_subnet.subnet :
     key => subnet.name
-  }
-}
-
-output "subnet_address_prefixes" {
-  value = {
-    for key, subnet in azurerm_subnet.subnet :
-    key => subnet.address_prefixes
   }
 }
